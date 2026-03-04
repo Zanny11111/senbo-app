@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B4332" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="森宝" />
+  <meta name="description" content="森宝 SENBO · Make Intelligence Alive · 为植物存在的智能生命体" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <title>森宝 SENBO</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body, #root { width: 100%; height: 100%; overflow-x: hidden; }
+    body { 
+      background: #FDF8F3; 
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+    /* PWA splash screen */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(145deg, #1B4332, #2D6A4F);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease-out;
+    }
+    #splash.hidden { opacity: 0; pointer-events: none; }
+    #splash h1 { color: white; font-size: 32px; font-weight: 700; letter-spacing: 6px; margin-top: 16px; }
+    #splash p { color: #95D5B2; font-size: 13px; margin-top: 6px; letter-spacing: 1px; }
+    #splash .loader { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,.15); border-top-color: #95D5B2; border-radius: 50%; animation: spin 1s linear infinite; margin-top: 32px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Splash screen -->
+  <div id="splash">
+    <svg width="80" height="80" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="36" fill="rgba(255,255,255,.08)"/>
+      <text x="40" y="48" text-anchor="middle" font-size="40">🌱</text>
+    </svg>
+    <h1>SENBO</h1>
+    <p>Make Intelligence Alive.</p>
+    <div class="loader"></div>
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    // Hide splash after app loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splash');
+        if (splash) { splash.classList.add('hidden'); setTimeout(() => splash.remove(), 500); }
+      }, 1200);
+    });
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
